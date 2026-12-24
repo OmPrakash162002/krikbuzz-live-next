@@ -1,0 +1,11 @@
+body{margin:0;background:#eef2ec;color:#14261e;font:16px/1.5 Barlow,sans-serif}
+main{max-width:640px;margin:auto;padding:12px}
+.board{background:#0f3d2e;color:#f7f9f5;padding:16px;border-bottom:6px solid #d9a441}
+h1,h2,.score{font-family:'Barlow Condensed',sans-serif;margin:8px 0}
+.score{font-size:5rem;line-height:1;color:#ffd47a;font-variant-numeric:tabular-nums}
+.over{display:flex;gap:6px;flex-wrap:wrap;list-style:none;padding:0}
+.over li{width:36px;height:36px;border-radius:50%;background:#b3202e;display:grid;place-items:center;font-weight:600}
+input,button{font:inherit;padding:10px;margin:4px 4px 4px 0;border:1px solid #0f3d2e;border-radius:4px}
+button{background:#0f3d2e;color:#fff;cursor:pointer}
+:focus-visible{outline:3px solid #d9a441}
+ul{padding:0;list-style:none}li{overflow-wrap:anywhere}
