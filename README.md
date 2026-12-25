@@ -43,21 +43,74 @@ Next.js (static export), Express, `ws`, MongoDB, Groq. Express serves the UI, AP
 
 Send the token as `Authorization: Bearer <token>`. Over numbers start at 1, and only the `next` over accepts predictions.
 
-## Run locally
-Requires Node 22.9+ and a MongoDB connection string.
+## Test accounts
+**Admin**
+- Email: `om@example.com`
+- Password: `Omkrick`
+
+**Fan:** click **New here? Sign up** and create any account.
+
+The admin can bowl a ball manually:
 
 ```bash
-# terminal 1
-cd server
-cp .env.example .env   # fill in the values
-npm install
-npm test
-npm start
+# 1. Log in and copy the token from the response
+curl -X POST https://your-app.onrender.com/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"om@example.com","password":"Omkrick"}'
 
-# terminal 2
+# 2. Bowl one ball
+curl -X POST https://your-app.onrender.com/api/matches/demo/simulate \
+  -H "Authorization: Bearer <token>"
+```
+
+These commands are for Git Bash, macOS or Linux.
+
+## Run on your system
+**You need:** Node.js 22.9+, Git, and MongoDB (local or a free Atlas cluster). A Groq API key is optional.
+
+**1. Clone the project**
+```bash
+git clone <your-repo-url>
+cd <repo-folder>
+```
+
+**2. Set up the backend**
+```bash
+cd server
+npm install
+cp .env.example .env    # Windows Command Prompt: copy .env.example .env
+```
+
+Fill in `server/.env`:
+```
+MONGO_URI=mongodb://127.0.0.1:27017/krikbuzz
+JWT_SECRET=any_long_random_string
+ADMIN_EMAIL=om@example.com
+ADMIN_PASSWORD=Omkrick
+GROQ_API_KEY=
+GROQ_MODEL=openai/gpt-oss-20b
+PORT=4000
+CLIENT_ORIGIN=http://localhost:3000
+```
+For Atlas, use your connection string as `MONGO_URI`.
+
+```bash
+npm start
+```
+
+**3. Start the frontend** (in a second terminal, from the project root)
+```bash
 cd client
 npm install
-npm run dev            # http://localhost:3000
+npm run dev
+```
+
+Open http://localhost:3000.
+
+**4. Run the tests** (from `server`)
+```bash
+npm test            # unit tests
+npm run contract    # end-to-end checks, server must be running
 ```
 
 ## Design decisions
